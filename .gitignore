@@ -1,0 +1,79 @@
+# QRCode Automation - 项目级忽略规则
+
+# 日志文件
+/logs/
+*.log
+
+# 环境变量
+.env
+.env*.local
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ============================================
+# Web 端 (Next.js)
+# ============================================
+
+# 依赖
+web/node_modules/
+web/.pnp
+web/.pnp.js
+web/.yarn/install-state.gz
+
+# 测试
+web/coverage/
+
+# Next.js
+web/.next/
+web/out/
+
+# 构建产物
+web/build/
+
+# 调试日志
+web/npm-debug.log*
+web/yarn-debug.log*
+web/yarn-error.log*
+
+# Vercel
+web/.vercel
+
+# TypeScript
+web/*.tsbuildinfo
+web/next-env.d.ts
+
+# 数据文件
+web/data/
+
+# ============================================
+# Client 端 (Python)
+# ============================================
+
+# Python 生成文件
+client/__pycache__/
+client/**/__pycache__/
+client/*.py[oc]
+client/**/*.py[oc]
+
+# 构建产物
+client/build/
+client/dist/
+client/wheels/
+client/*.egg-info
+
+# 虚拟环境
+client/.venv/
+client/venv/
+client/env/
+
+# uv 锁文件（可选，根据团队决定是否提交）
+# client/uv.lock
