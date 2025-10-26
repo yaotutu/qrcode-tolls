@@ -1,5 +1,5 @@
 """微信工作流定义"""
-from actions import Actions
+from src.core.actions import Actions
 from .config import PACKAGE_NAME, TEXTS
 
 

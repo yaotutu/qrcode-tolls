@@ -2,9 +2,9 @@
 
 完整的自动化流程：生成二维码 → 推送到设备 → 打开app → 切换到我的页面 → 点击扫码 → 选择相册 → 选择图片
 """
-from actions import Actions
+from src.core.actions import Actions
 from . import steps
-from apps.common.workflows import generate_and_push_qrcode
+from src.apps.common.workflows import generate_and_push_qrcode
 
 
 def execute(actions: Actions, qrcode_text: str, image_index: int = 0) -> dict:

@@ -23,4 +23,4 @@ echo ""
 echo -e "${BLUE}💡 提示:${NC} 确保 Web 端已经启动（运行 ./scripts/web.sh）"
 echo ""
 
-uv run ws_client.py
+uv run bin/ws_client.py

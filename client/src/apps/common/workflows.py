@@ -1,5 +1,5 @@
 """公共工具工作流"""
-from actions import Actions
+from src.core.actions import Actions
 from .steps import text_to_qrcode, push_to_device
 
 

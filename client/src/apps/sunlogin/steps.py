@@ -1,5 +1,5 @@
 """向日葵的可复用步骤（Steps）"""
-from actions import Actions
+from src.core.actions import Actions
 from .config import PACKAGE_NAME, TEXTS, RESOURCE_IDS, SCAN_BUTTON_POSITION
 
 

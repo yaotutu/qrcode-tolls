@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 """交互式命令行工具 - 用于测试和调试自动化操作"""
-import cmd
 import sys
 import os
+from pathlib import Path
+
+# 添加项目根目录到 Python 路径
+project_root = Path(__file__).parent.parent
+sys.path.insert(0, str(project_root))
+
+import cmd
 import importlib
-from device import get_device_manager
-from actions import Actions
+from src.core.device import get_device_manager
+from src.core.actions import Actions
 
 
 class AutomationCLI(cmd.Cmd):
@@ -59,7 +65,7 @@ class AutomationCLI(cmd.Cmd):
 
     def _load_workflows(self):
         """加载所有 app 的工作流"""
-        apps_dir = "apps"
+        apps_dir = "src/apps"
         self.available_apps = {}
 
         for item in os.listdir(apps_dir):
@@ -72,7 +78,7 @@ class AutomationCLI(cmd.Cmd):
             app_name = item
             try:
                 # 导入 app 模块
-                module = importlib.import_module(f"apps.{app_name}")
+                module = importlib.import_module(f"src.apps.{app_name}")
                 workflows = getattr(module, "WORKFLOWS", {})
                 if workflows:
                     self.available_apps[app_name] = workflows
@@ -81,7 +87,7 @@ class AutomationCLI(cmd.Cmd):
 
     def _load_steps(self):
         """加载所有 app 的步骤"""
-        apps_dir = "apps"
+        apps_dir = "src/apps"
         self.available_steps = {}
 
         for item in os.listdir(apps_dir):
@@ -94,14 +100,14 @@ class AutomationCLI(cmd.Cmd):
             app_name = item
             try:
                 # 尝试导入 steps 模块
-                steps_module = importlib.import_module(f"apps.{app_name}.steps")
+                steps_module = importlib.import_module(f"src.apps.{app_name}.steps")
                 # 获取所有函数（不包括私有函数和导入的模块）
                 steps = {}
                 for name in dir(steps_module):
                     if not name.startswith("_"):
                         obj = getattr(steps_module, name)
                         if callable(obj) and hasattr(obj, "__module__"):
-                            if obj.__module__ == f"apps.{app_name}.steps":
+                            if obj.__module__ == f"src.apps.{app_name}.steps":
                                 steps[name] = obj
                 if steps:
                     self.available_steps[app_name] = steps

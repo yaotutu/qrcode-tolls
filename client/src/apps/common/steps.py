@@ -3,7 +3,7 @@ import os
 import subprocess
 import time
 from pathlib import Path
-from actions import Actions
+from src.core.actions import Actions
 from .config import (
     QRCODE_SIZE,
     QRCODE_BORDER,

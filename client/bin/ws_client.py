@@ -8,18 +8,23 @@
 使用方法：
     uv run ws_client.py --server ws://your-server.com:3000/ws
 """
+import sys
+import os
+from pathlib import Path
+
+# 添加项目根目录到 Python 路径
+project_root = Path(__file__).parent.parent
+sys.path.insert(0, str(project_root))
+
 import asyncio
 import websockets
 import json
-import sys
 import argparse
 import time
 import inspect
-import os
-from pathlib import Path
 from datetime import datetime
-from device import get_device_manager
-from actions import Actions
+from src.core.device import get_device_manager
+from src.core.actions import Actions
 import importlib
 
 
@@ -34,7 +39,7 @@ def collect_workflows():
     capabilities = {"apps": []}
 
     # 获取 apps 目录路径
-    apps_dir = Path(__file__).parent / "apps"
+    apps_dir = Path(__file__).parent.parent / "src" / "apps"
 
     if not apps_dir.exists():
         print("⚠️ apps 目录不存在")
@@ -53,7 +58,7 @@ def collect_workflows():
 
         try:
             # 动态导入应用模块
-            module = importlib.import_module(f"apps.{app_name}")
+            module = importlib.import_module(f"src.apps.{app_name}")
             workflows_dict = getattr(module, "WORKFLOWS", {})
 
             # 收集 workflow 信息
@@ -97,7 +102,7 @@ def collect_workflows():
             # 收集 steps 信息（如果 steps 模块存在）
             steps_info = []
             try:
-                steps_module = importlib.import_module(f"apps.{app_name}.steps")
+                steps_module = importlib.import_module(f"src.apps.{app_name}.steps")
 
                 # 获取 steps 模块中所有的函数
                 for name in dir(steps_module):
@@ -439,7 +444,7 @@ class TaskClient:
         try:
             if task_type == "step":
                 # 执行 step
-                steps_module = importlib.import_module(f"apps.{app_name}.steps")
+                steps_module = importlib.import_module(f"src.apps.{app_name}.steps")
 
                 if not hasattr(steps_module, name):
                     raise ValueError(f"步骤 '{name}' 不存在")
@@ -469,7 +474,7 @@ class TaskClient:
 
             else:
                 # 执行 workflow（默认行为）
-                module = importlib.import_module(f"apps.{app_name}")
+                module = importlib.import_module(f"src.apps.{app_name}")
                 workflows = getattr(module, "WORKFLOWS", {})
 
                 if name not in workflows:

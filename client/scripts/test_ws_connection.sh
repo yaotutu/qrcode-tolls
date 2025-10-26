@@ -13,4 +13,4 @@ echo "🔄 启动客户端..."
 echo ""
 
 # 启动 WebSocket 客户端，连接到本地 3000 端口
-uv run ws_client.py --server ws://localhost:3000/ws --client-id qrcode-helper-test-client
+uv run bin/ws_client.py --server ws://localhost:3000/ws --client-id qrcode-helper-test-client
